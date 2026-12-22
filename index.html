@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DarkPattern-AI — Explainable UX Manipulation & Consent Auditor</title>
+  <meta name="description" content="Privacy-first, client-side AI auditor that detects dark patterns and manipulative consent language in text and HTML using Multinomial Naive Bayes NLP and DOM signal analysis." />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z" />
+            <circle cx="12" cy="11" r="2.6" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">DarkPattern-AI</span>
+          <span class="brand-sub">Explainable UX Manipulation Auditor</span>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <span class="pill pill-privacy">100% Client-Side</span>
+        <a class="pill pill-github" href="https://github.com/vimal642/DarkPattern-AI" target="_blank" rel="noopener noreferrer">
+          GitHub Repo ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <h1>Expose manipulative UX copy <span class="gradient-text">before users fall for it.</span></h1>
+      <p>
+        Paste any checkout screen, cookie banner, pricing text, or raw HTML snippet.
+        A lightweight <strong>Multinomial Naive Bayes NLP classifier</strong> + <strong>DOM signal scanner</strong>
+        scores manipulation risk, highlights exact triggers, and suggests ethical rewrites — entirely offline in your browser.
+      </p>
+    </section>
+
+    <section class="workspace-grid">
+      <!-- Left: Input Panel -->
+      <div class="card input-panel">
+        <div class="panel-header">
+          <h2>Audit Input</h2>
+          <div class="mode-toggle" role="tablist" aria-label="Input mode">
+            <button type="button" class="mode-btn active" data-mode="text" role="tab" aria-selected="true">Plain Text</button>
+            <button type="button" class="mode-btn" data-mode="html" role="tab" aria-selected="false">Raw HTML</button>
+          </div>
+        </div>
+
+        <div class="presets-bar">
+          <span class="presets-label">Try sample:</span>
+          <div id="presetButtons" class="preset-buttons"></div>
+        </div>
+
+        <textarea
+          id="auditInput"
+          class="audit-textarea"
+          spellcheck="false"
+          placeholder="Paste pricing text, free-trial terms, cookie banners, or HTML markup here..."
+        ></textarea>
+
+        <div class="input-actions">
+          <div class="char-meta" id="charCount">0 characters</div>
+          <div class="action-buttons">
+            <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+            <button type="button" id="analyzeBtn" class="btn btn-primary">Analyze Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Risk Score Summary -->
+      <div class="card score-panel">
+        <div class="panel-header">
+          <h2>Risk Assessment</h2>
+          <span id="gradeBadge" class="grade-badge grade-A">Grade A</span>
+        </div>
+
+        <div class="gauge-wrapper">
+          <svg class="gauge-svg" viewBox="0 0 180 180" aria-label="Risk score gauge">
+            <circle class="gauge-track" cx="90" cy="90" r="74" />
+            <circle id="gaugeProgress" class="gauge-progress" cx="90" cy="90" r="74" stroke-dasharray="464.96" stroke-dashoffset="464.96" />
+          </svg>
+          <div class="gauge-center">
+            <span id="riskScoreValue" class="score-value">0</span>
+            <span class="score-label">RISK / 100</span>
+          </div>
+        </div>
+
+        <div id="verdictText" class="verdict-text">Transparent & Respectful</div>
+        <p id="verdictSub" class="verdict-sub">Select a sample or paste UX copy to inspect dark pattern signals.</p>
+
+        <div class="export-row">
+          <button type="button" id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+          <button type="button" id="exportMdBtn" class="btn btn-secondary">Export Markdown</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explainability Panels -->
+    <section class="results-grid">
+      <div class="card span-2">
+        <div class="panel-header">
+          <h2>Highlighted Evidence Inspector</h2>
+          <span class="small-meta" id="spanCount">0 flagged spans</span>
+        </div>
+        <div id="highlightedOutput" class="highlighted-output"></div>
+        <div id="htmlSignalsBox" class="html-signals hidden">
+          <h3>DOM &amp; Markup Signals</h3>
+          <div id="htmlSignalsList" class="signals-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h2>Detected Categories</h2>
+          <span class="small-meta" id="catCount">0 active</span>
+        </div>
+        <div id="categoriesList" class="categories-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="panel-header">
+          <h2>Naive Bayes Posteriors</h2>
+          <span class="small-meta">Unigram + Bigram</span>
+        </div>
+        <div id="nbProbList" class="prob-list"></div>
+      </div>
+
+      <div class="card span-2">
+        <div class="panel-header">
+          <h2>Consumer Protection &amp; Ethical Rewrites</h2>
+          <span class="small-meta">Actionable recommendations</span>
+        </div>
+        <div id="rewritesList" class="rewrites-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Built by <a href="https://github.com/vimal642" target="_blank" rel="noopener noreferrer">Vimal Raj M (@vimal642)</a> · Zero external APIs · MIT License</span>
+      <span>Note: Heuristic + statistical NLP tool for educational &amp; UX auditing purposes.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

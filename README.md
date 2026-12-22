@@ -109,6 +109,27 @@ To launch the web app locally, serve the folder with any static server (e.g. `np
 
 ---
 
+## Benchmark Evaluation (Held-Out Set)
+
+Evaluated automatically in **GitHub Actions** ([`src/evaluate.mjs`](src/evaluate.mjs)) against the separate 21-sample `data/benchmark.json` (zero overlap with `data/training.json`):
+
+- **Overall Accuracy:** `95.2%` (20 / 21)
+- **Macro F1 Score:** `95.1%`
+
+| Class | Precision | Recall | F1 |
+| :--- | :---: | :---: | :---: |
+| `confirmshaming` | 100.0% | 100.0% | 100.0% |
+| `hidden_costs` | 100.0% | 100.0% | 100.0% |
+| `privacy_zuckering` | 100.0% | 100.0% | 100.0% |
+| `trick_questions` | 100.0% | 100.0% | 100.0% |
+| `urgency_scarcity` | 100.0% | 100.0% | 100.0% |
+| `forced_continuity` | 75.0% | 100.0% | 85.7% |
+| `benign` | 100.0% | 66.7% | 80.0% |
+
+> **Why the hybrid layer matters:** The standalone Naive Bayes model misclassified one negated reassurance sample (*"never auto-charges"*) as `forced_continuity`. The full `analyzeContent()` pipeline in [`src/engine.js`](src/engine.js) pairs Naive Bayes probabilities with evidence spans and a benign-reassurance guard to reduce false positives on transparent copy.
+
+---
+
 ## Limitations & Roadmap
 
 - **Small curated dataset:** Built for transparent demonstration and fast browser execution — future updates can expand the labeled corpus across e-commerce, SaaS, and fintech domains.

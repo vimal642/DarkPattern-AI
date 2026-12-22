@@ -1,0 +1,29 @@
+[
+  { "label": "urgency_scarcity", "text": "Only 1 room left at this price! Deal timer expires in 02:14." },
+  { "label": "urgency_scarcity", "text": "Act fast, 22 people bought this in the last hour. Limited stock remaining." },
+  { "label": "urgency_scarcity", "text": "Midnight flash offer ending soon — claim before your cart expires." },
+
+  { "label": "confirmshaming", "text": "No thanks, I prefer losing potential revenue every month." },
+  { "label": "confirmshaming", "text": "Skip the free checklist, I like guessing my way through interviews." },
+  { "label": "confirmshaming", "text": "No, I enjoy paying extra fees and missing exclusive discounts." },
+
+  { "label": "hidden_costs", "text": "Total jumps at payment with mandatory convenience fee and service surcharge." },
+  { "label": "hidden_costs", "text": "Advertised $19 fare excludes booking fee, airport levy, and handling charge." },
+  { "label": "hidden_costs", "text": "Additional administrative and processing costs added only at final checkout step." },
+
+  { "label": "forced_continuity", "text": "Free trial automatically renews at $39/month. Call support weekdays to cancel." },
+  { "label": "forced_continuity", "text": "Card required upfront; subscription auto-renews with no reminders or refunds." },
+  { "label": "forced_continuity", "text": "Cancelation requires mailing a signed letter 30 days prior to renewal billing." },
+
+  { "label": "trick_questions", "text": "Uncheck if you do not want to stop receiving partner marketing updates." },
+  { "label": "trick_questions", "text": "Leave checked to decline opting out of promotional SMS campaigns." },
+  { "label": "trick_questions", "text": "Do not untick unless you wish not to receive third-party emails." },
+
+  { "label": "privacy_zuckering", "text": "Accept all cookies now or manually disable 15 vendor tracking switches." },
+  { "label": "privacy_zuckering", "text": "We enable cross-site advertising tracking by default and share data with partners." },
+  { "label": "privacy_zuckering", "text": "Upload your contacts list so we can personalize ads across affiliate networks." },
+
+  { "label": "benign", "text": "Transparent total: $24 including all taxes and shipping. No hidden charges." },
+  { "label": "benign", "text": "Choose Reject All or Accept All cookies with one click. Essential cookies only by default." },
+  { "label": "benign", "text": "Your free trial never auto-charges. You can delete your account anytime in settings." }
+]

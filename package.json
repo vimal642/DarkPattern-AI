@@ -1,0 +1,22 @@
+{
+  "name": "darkpattern-ai",
+  "version": "1.0.0",
+  "description": "Explainable, privacy-first AI auditor that detects UX dark patterns and manipulative consent copy in text and HTML using Multinomial Naive Bayes NLP and DOM signal analysis.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "eval": "node src/evaluate.mjs"
+  },
+  "keywords": [
+    "ai",
+    "nlp",
+    "dark-patterns",
+    "naive-bayes",
+    "explainable-ai",
+    "ux-ethics",
+    "privacy-first",
+    "consumer-protection"
+  ],
+  "author": "Vimal Raj M <https://github.com/vimal642>",
+  "license": "MIT"
+}

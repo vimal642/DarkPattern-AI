@@ -55,6 +55,12 @@ function scoreToGrade(riskScore) {
   return { grade: "F", verdict: "Severe Dark Pattern Alert" };
 }
 
+function isBenignReassurance(sentence) {
+  return /\b(?:never\s+auto[\s-]?(?:charges?|renews?)|will\s+not\s+auto[\s-]?(?:charge|renew)|no\s+hidden\s+(?:fees?|charges?|costs?)|do\s+not\s+sell\s+your\s+personal|essential\s+cookies\s+only\s+by\s+default)\b/i.test(
+    sentence
+  );
+}
+
 /**
  * Main hybrid analysis pipeline:
  * 1) Optional HTML DOM signal extraction
@@ -128,7 +134,8 @@ export function analyzeContent(rawInput, options = {}) {
   }
 
   for (const sent of sentenceAnalysis) {
-    if (sent.label !== "benign" && (sent.confidence >= 45 || sent.hasEvidence)) {
+    const isReassuring = isBenignReassurance(sent.text) && !sent.hasEvidence;
+    if (sent.label !== "benign" && !isReassuring && (sent.confidence >= 65 || sent.hasEvidence)) {
       const entry = categoryStats.get(sent.label);
       if (entry) {
         entry.sentenceHits += 1;
